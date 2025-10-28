@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Assignment 3 — Triangle Type</title>
+<style>
+  :root{--bg:#06080a;--panel:#0c1114;--accent:#7cf6ff;--muted:#9aa6b2;--btn:#0f1b20;--btn-hover:#173034}
+  body{background:var(--bg); color:#eef6f7; font-family:Inter, sans-serif; padding:32px;}
+  .card{max-width:640px;margin:0 auto;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+  h1{color:var(--accent)}
+  .row{display:flex;gap:10px;align-items:center}
+  input{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.05); background:transparent; color:inherit; width:110px}
+  button{padding:10px;border-radius:10px;border:none;background:var(--btn); color:var(--accent); cursor:pointer}
+  button:hover{background:var(--btn-hover)}
+  #result{margin-top:12px}
+  label{color:var(--muted); font-size:13px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Assignment 3 — Triangle Type</h1>
+    <div class="row" style="margin-bottom:10px">
+      <div><label for="a">Side a</label><br><input id="a" type="number" step="any" placeholder="e.g. 3" /></div>
+      <div><label for="b">Side b</label><br><input id="b" type="number" step="any" placeholder="e.g. 4" /></div>
+      <div><label for="c">Side c</label><br><input id="c" type="number" step="any" placeholder="e.g. 5" /></div>
+    </div>
+    <div><button id="check3">Check Triangle</button></div>
+    <div id="result"></div>
+  </div>
+
+  <script src="assignment3-app.js"></script>
+<script>
+(function(){
+  const aEl = document.getElementById('a'),
+        bEl = document.getElementById('b'),
+        cEl = document.getElementById('c'),
+        btn = document.getElementById('check3'),
+        out = document.getElementById('result');
+
+  function show(html){ out.innerHTML = html; }
+
+  function classify(){
+    const a = parseFloat(aEl.value);
+    const b = parseFloat(bEl.value);
+    const c = parseFloat(cEl.value);
+    if ([a,b,c].some(v => Number.isNaN(v) || v <= 0)) return show('<p style="color:#ffb4b4">Enter positive numbers for all sides.</p>');
+
+    // Use !, && operators as required to check triangle inequality
+    if (!(a + b > c && a + c > b && b + c > a)) {
+      return show('<p>The lengths do not form a valid triangle.</p>');
+    }
+
+    if (a === b && b === c) {
+      show('<p>The triangle is <strong>equilateral</strong>.</p>');
+    } else if (a === b || a === c || b === c) {
+      show('<p>The triangle is <strong>isosceles</strong>.</p>');
+    } else {
+      show('<p>The triangle is <strong>scalene</strong>.</p>');
+    }
+  }
+
+  btn.addEventListener('click', classify);
+  [aEl,bEl,cEl].forEach(el => el.addEventListener('keydown', (e)=>{ if (e.key==='Enter') classify(); }));
+})();
+</script>
+</body>
+</html>

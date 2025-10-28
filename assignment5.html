@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Assignment 5 — Sum of Natural Numbers</title>
+<style>
+  :root{--bg:#0b0c0d;--panel:#0f1417;--accent:#7cf6ff;--muted:#9aa6b2;--btn:#15303a;--btn-hover:#1f4750}
+  body{background:var(--bg); color:#eef6f7; font-family:Inter, sans-serif; padding:32px;}
+  .card{max-width:520px;margin:0 auto;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+  h1{color:var(--accent)}
+  input{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.05); background:transparent; color:inherit; width:140px}
+  button{padding:10px;border-radius:10px;border:none;background:var(--btn); color:var(--accent); cursor:pointer}
+  button:hover{background:var(--btn-hover)}
+  #result{margin-top:12px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Assignment 5 — Sum of Natural Numbers</h1>
+    <label for="n">Enter a positive integer (n)</label>
+    <input id="n" type="number" min="1" step="1" placeholder="e.g. 10" />
+    <div style="margin-top:12px"><button id="calc5">Calculate Sum</button></div>
+    <div id="result"></div>
+  </div>
+
+  <script src="assignment5-app.js"></script>
+<script>
+(function(){
+  const nEl = document.getElementById('n');
+  const btn = document.getElementById('calc5');
+  const out = document.getElementById('result');
+
+  function show(html){ out.innerHTML = html; }
+
+  function calcSum(){
+    const n = parseInt(nEl.value, 10);
+    if (Number.isNaN(n) || n <= 0) return show('<p style="color:#ffb4b4">Enter a positive integer.</p>');
+    // Use formula for speed and accuracy
+    const sum = (n * (n + 1)) / 2;
+    show(`<p>Sum of natural numbers 1..${n} = <strong>${sum}</strong></p>`);
+  }
+
+  btn.addEventListener('click', calcSum);
+  nEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') calcSum(); });
+})();
+</script>
+</body>
+</html>

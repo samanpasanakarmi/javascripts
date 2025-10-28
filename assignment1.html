@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Assignment 1 — Celsius Converter</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#0f1720; --muted:#9aa6b2; --accent:#7cf6ff;
+    --btn:#1e2933; --btn-hover:#285361;
+  }
+  body{background:var(--bg); color:#eef6f7; font-family:Inter, system-ui, sans-serif; margin:0; padding:32px;}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border:1px solid rgba(255,255,255,0.04); padding:20px; border-radius:12px; max-width:720px; margin:0 auto;}
+  h1{margin:0 0 14px 0; color:var(--accent);}
+  label{display:block; margin-bottom:8px; color:var(--muted);}
+  input[type="number"]{width:120px; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:inherit;}
+  .row{display:flex; gap:12px; align-items:center; margin-bottom:16px;}
+  button{background:var(--btn); color:var(--accent); border:none; padding:10px 14px; border-radius:10px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.5);}
+  button:hover{background:var(--btn-hover);}
+  #result{margin-top:12px; color:#dffcff;}
+  small{color:var(--muted);}
+</style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>Assignment 1 — Celsius Converter</h1>
+    <div class="row">
+      <label for="celsius">Celsius</label>
+      <input id="celsius" type="number" step="any" placeholder="e.g. 25" />
+      <button id="convert1">Convert</button>
+    </div>
+    <div id="result"></div>
+    <small>Enter temperature and press Convert or Enter.</small>
+  </div>
+
+  <script src="assignment1-app.js"></script>
+<script>
+(function(){
+  const cInput = document.getElementById('celsius');
+  const btn = document.getElementById('convert1');
+  const out = document.getElementById('result');
+
+  function show(msg){ out.innerHTML = msg; }
+
+  function convert(){
+    const c = parseFloat(cInput.value);
+    if (Number.isNaN(c)) return show('<p style="color:#ffb4b4">Please enter a valid number.</p>');
+    const f = (c * 9/5) + 32;
+    const k = c + 273.15;
+    show(`<p><strong>Input (Celsius):</strong> ${c}°C</p>
+          <p><strong>Fahrenheit:</strong> ${f.toFixed(2)}°F</p>
+          <p><strong>Kelvin:</strong> ${k.toFixed(2)} K</p>`);
+  }
+
+  btn.addEventListener('click', convert);
+  cInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') convert(); });
+})();
+</script>
+</body>
+</html>

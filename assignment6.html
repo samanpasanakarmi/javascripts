@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Assignment 6 — Multiplication Table</title>
+<style>
+  :root{--bg:#050607;--panel:#0b0f12;--accent:#7cf6ff;--muted:#9aa6b2;--btn:#13262b;--btn-hover:#1c4449}
+  body{background:var(--bg); color:#eef6f7; font-family:Inter, sans-serif; padding:32px;}
+  .card{max-width:980px;margin:0 auto;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+  h1{color:var(--accent)}
+  input{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.05); background:transparent; color:inherit; width:120px}
+  button{padding:10px;border-radius:10px;border:none;background:var(--btn); color:var(--accent); cursor:pointer}
+  button:hover{background:var(--btn-hover)}
+  table{border-collapse:collapse;margin-top:12px;width:100%; max-width:100%; overflow:auto}
+  th, td{border:1px solid rgba(255,255,255,0.06); padding:6px; text-align:center; font-family:monospace}
+  th{background:rgba(124,246,255,0.04)}
+  #result{margin-top:12px}
+  .warn{color:#ffd6a5}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Assignment 6 — Multiplication Table</h1>
+    <label for="m">Enter a positive integer (max 50)</label>
+    <input id="m" type="number" min="1" step="1" placeholder="e.g. 10" />
+    <div style="margin-top:12px"><button id="calc6">Generate Table</button></div>
+    <div id="result"></div>
+  </div>
+
+  <script src="assignment6-app.js"></script>
+<script>
+(function(){
+  const mEl = document.getElementById('m');
+  const btn = document.getElementById('calc6');
+  const out = document.getElementById('result');
+
+  function show(html){ out.innerHTML = html; }
+
+  function makeTable(){
+    const n = parseInt(mEl.value, 10);
+    if (Number.isNaN(n) || n <= 0) return show('<p style="color:#ffb4b4">Enter a positive integer.</p>');
+    if (n > 50) return show('<p class="warn">Max allowed is 50 to avoid huge tables. Enter a smaller number.</p>');
+
+    let html = '<div style="overflow:auto"><table>';
+    html += '<tr><th>x</th>';
+    for (let header = 1; header <= n; header++) html += `<th>${header}</th>`;
+    html += '</tr>';
+
+    for (let i = 1; i <= n; i++) {
+      html += `<tr><th>${i}</th>`;
+      for (let j = 1; j <= n; j++) html += `<td>${i * j}</td>`;
+      html += '</tr>';
+    }
+
+    html += '</table></div>';
+    show(html);
+  }
+
+  btn.addEventListener('click', makeTable);
+  mEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') makeTable(); });
+})();
+</script>
+</body>
+</html>

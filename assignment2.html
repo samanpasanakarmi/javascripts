@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Assignment 2 — Distance Between Points</title>
+<style>
+  :root{--bg:#080a0c;--panel:#0f1418;--accent:#7cf6ff;--muted:#9aa6b2;--btn:#172028;--btn-hover:#243744}
+  body{background:var(--bg); color:#eef6f7; font-family:Inter, sans-serif; padding:32px;}
+  .card{max-width:760px;margin:0 auto;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);}
+  h1{color:var(--accent); margin-bottom:10px;}
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; align-items:center;}
+  input{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.05); background:transparent; color:inherit;}
+  button{padding:10px 14px;border-radius:10px;border:none;background:var(--btn); color:var(--accent); cursor:pointer;}
+  button:hover{background:var(--btn-hover)}
+  #result{margin-top:14px}
+  label{font-size:13px; color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Assignment 2 — Distance Between Two Points</h1>
+    <div class="grid">
+      <label for="x1">x₁</label><input id="x1" type="number" step="any" placeholder="0" />
+      <label for="y1">y₁</label><input id="y1" type="number" step="any" placeholder="0" />
+      <label for="x2">x₂</label><input id="x2" type="number" step="any" placeholder="0" />
+      <label for="y2">y₂</label><input id="y2" type="number" step="any" placeholder="0" />
+    </div>
+    <div style="margin-top:12px">
+      <button id="calc2">Calculate Distance</button>
+    </div>
+    <div id="result"></div>
+  </div>
+
+  <script src="assignment2-app.js"></script>
+<script>
+(function(){
+  const x1 = document.getElementById('x1');
+  const y1 = document.getElementById('y1');
+  const x2 = document.getElementById('x2');
+  const y2 = document.getElementById('y2');
+  const btn = document.getElementById('calc2');
+  const out = document.getElementById('result');
+
+  function show(html){ out.innerHTML = html; }
+
+  function calc(){
+    const a = parseFloat(x1.value);
+    const b = parseFloat(y1.value);
+    const c = parseFloat(x2.value);
+    const d = parseFloat(y2.value);
+    if ([a,b,c,d].some(v => Number.isNaN(v))) return show('<p style="color:#ffb4b4">Please fill all coordinates with numbers.</p>');
+    const dx = c - a;
+    const dy = d - b;
+    const dist = Math.hypot(dx, dy);
+    show(`<p><strong>Point 1:</strong> (${a}, ${b})</p>
+          <p><strong>Point 2:</strong> (${c}, ${d})</p>
+          <p><strong>Distance:</strong> ${dist.toFixed(4)}</p>`);
+  }
+
+  btn.addEventListener('click', calc);
+  [x1,y1,x2,y2].forEach(el => el.addEventListener('keydown', (e) => { if (e.key === 'Enter') calc(); }));
+})();
+</script>
+</body>
+</html>
